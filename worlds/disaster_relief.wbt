@@ -1,0 +1,295 @@
+#VRML_SIM R2023b utf8
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/objects/backgrounds/protos/TexturedBackground.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/objects/floors/protos/RectangleArena.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/robots/gctronic/e-puck/protos/E-puck.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/objects/factory/containers/protos/WoodenBox.proto"
+
+WorldInfo {
+  basicTimeStep 16
+  contactProperties [
+    ContactProperties {
+      material1 "e-puck"
+      material2 "wooden box"
+    }
+  ]
+}
+Viewpoint {
+  orientation -0.5773 0.5773 0.5773 2.094
+  position 0 8 0
+}
+TexturedBackground {
+}
+TexturedBackgroundLight {
+}
+RectangleArena {
+  floorSize 5 5
+  wallHeight 0.1
+}
+
+# ── Rubble / obstacle cluster NW ──
+WoodenBox {
+  translation -1.5 0.05 1.5
+  name "rubble_nw_1"
+  size 0.5 0.1 0.1
+}
+WoodenBox {
+  translation -1.3 0.05 1.7
+  name "rubble_nw_2"
+  size 0.1 0.1 0.4
+}
+WoodenBox {
+  translation -1.7 0.05 1.3
+  name "rubble_nw_3"
+  size 0.3 0.1 0.1
+}
+
+# ── Rubble / obstacle cluster NE ──
+WoodenBox {
+  translation 1.5 0.05 1.5
+  name "rubble_ne_1"
+  size 0.1 0.1 0.6
+}
+WoodenBox {
+  translation 1.8 0.05 1.2
+  name "rubble_ne_2"
+  size 0.4 0.1 0.1
+}
+
+# ── Rubble / wall segment center ──
+WoodenBox {
+  translation 0 0.05 0.5
+  name "wall_center_1"
+  size 1.0 0.1 0.1
+}
+WoodenBox {
+  translation 0.6 0.05 0
+  name "wall_center_2"
+  size 0.1 0.1 0.8
+}
+
+# ── Rubble / obstacle cluster SE ──
+WoodenBox {
+  translation 1.5 0.05 -1.5
+  name "rubble_se_1"
+  size 0.6 0.1 0.1
+}
+WoodenBox {
+  translation 1.2 0.05 -1.8
+  name "rubble_se_2"
+  size 0.1 0.1 0.4
+}
+
+# ── Rubble / obstacle cluster SW ──
+WoodenBox {
+  translation -1.5 0.05 -1.5
+  name "rubble_sw_1"
+  size 0.3 0.1 0.3
+}
+WoodenBox {
+  translation -1.8 0.05 -1.2
+  name "rubble_sw_2"
+  size 0.1 0.1 0.5
+}
+
+# ── Scattered debris ──
+WoodenBox {
+  translation -0.5 0.05 -0.8
+  name "debris_1"
+  size 0.15 0.1 0.15
+}
+WoodenBox {
+  translation 0.8 0.05 0.9
+  name "debris_2"
+  size 0.2 0.1 0.1
+}
+
+# ── Charging station (visual marker — green cylinder near origin) ──
+DEF CHARGING_STATION Solid {
+  translation 0 0.025 -2.2
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0 0.8 0
+        roughness 1
+        metalness 0
+      }
+      geometry Cylinder {
+        height 0.05
+        radius 0.2
+      }
+    }
+  ]
+  name "charging_station"
+  boundingObject Cylinder {
+    height 0.05
+    radius 0.2
+  }
+}
+
+
+# ═══════════════════════════════════════════════
+# ROBOTS — 5 E-pucks + 1 Supervisor E-puck
+# Spread around the arena near the charging station
+# ═══════════════════════════════════════════════
+
+# Supervisor robot — will run the allocation logic in Week 4+
+E-puck {
+  name "supervisor"
+  translation 0 0 -2.0
+  supervisor TRUE
+  controller "<extern>"
+}
+
+E-puck {
+  name "epuck_1"
+  translation -0.5 0 -1.8
+  controller "<extern>"
+}
+E-puck {
+  name "epuck_2"
+  translation 0.5 0 -1.8
+  controller "<extern>"
+}
+E-puck {
+  name "epuck_3"
+  translation -0.3 0 -1.5
+  controller "<extern>"
+}
+E-puck {
+  name "epuck_4"
+  translation 0.3 0 -1.5
+  controller "<extern>"
+}
+E-puck {
+  name "epuck_5"
+  translation 0 0 -1.2
+  controller "<extern>"
+}
+
+# ═══════════════════════════════════════════════
+# TASK MARKERS — color-coded by priority
+#   Red    = HIGH priority
+#   Orange = MEDIUM priority
+#   Yellow = LOW priority
+# ═══════════════════════════════════════════════
+
+# HIGH priority tasks (red)
+DEF TASK_H1 Solid {
+  translation 2.0 0.05 2.0
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 1 0 0
+        roughness 1
+        metalness 0
+      }
+      geometry Sphere {
+        radius 0.08
+      }
+    }
+  ]
+  name "task_h1"
+  boundingObject Sphere {
+    radius 0.08
+  }
+}
+DEF TASK_H2 Solid {
+  translation -2.0 0.05 1.8
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 1 0 0
+        roughness 1
+        metalness 0
+      }
+      geometry Sphere {
+        radius 0.08
+      }
+    }
+  ]
+  name "task_h2"
+  boundingObject Sphere {
+    radius 0.08
+  }
+}
+
+# MEDIUM priority tasks (orange)
+DEF TASK_M1 Solid {
+  translation 1.8 0.05 -1.0
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 1 0.5 0
+        roughness 1
+        metalness 0
+      }
+      geometry Sphere {
+        radius 0.08
+      }
+    }
+  ]
+  name "task_m1"
+  boundingObject Sphere {
+    radius 0.08
+  }
+}
+DEF TASK_M2 Solid {
+  translation -1.0 0.05 0.8
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 1 0.5 0
+        roughness 1
+        metalness 0
+      }
+      geometry Sphere {
+        radius 0.08
+      }
+    }
+  ]
+  name "task_m2"
+  boundingObject Sphere {
+    radius 0.08
+  }
+}
+
+# LOW priority tasks (yellow)
+DEF TASK_L1 Solid {
+  translation -2.0 0.05 -1.5
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 1 1 0
+        roughness 1
+        metalness 0
+      }
+      geometry Sphere {
+        radius 0.08
+      }
+    }
+  ]
+  name "task_l1"
+  boundingObject Sphere {
+    radius 0.08
+  }
+}
+DEF TASK_L2 Solid {
+  translation 0.5 0.05 1.8
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 1 1 0
+        roughness 1
+        metalness 0
+      }
+      geometry Sphere {
+        radius 0.08
+      }
+    }
+  ]
+  name "task_l2"
+  boundingObject Sphere {
+    radius 0.08
+  }
+}
