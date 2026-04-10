@@ -1,9 +1,8 @@
-#VRML_SIM R2023b utf8
-EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/objects/backgrounds/protos/TexturedBackground.proto"
-EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
-EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/objects/floors/protos/RectangleArena.proto"
-EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/robots/gctronic/e-puck/protos/E-puck.proto"
-EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/objects/factory/containers/protos/WoodenBox.proto"
+#VRML_SIM R2025a utf8
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/master/projects/objects/floors/protos/RectangleArena.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/master/projects/robots/gctronic/e-puck/protos/E-puck.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/master/projects/objects/factory/containers/protos/WoodenBox.proto"
 
 WorldInfo {
   basicTimeStep 16
@@ -15,19 +14,21 @@ WorldInfo {
   ]
 }
 Viewpoint {
-  orientation -0.5773 0.5773 0.5773 2.094
-  position 0 8 0
+  orientation -0.5790343341244393 0.5619161630558158 0.5907363757224513 2.100128974550747
+  position 0.00176314793694184 8.00176274578677 -7.728410429597253
 }
-TexturedBackground {
+Background {
+  skyColor [
+    0.4 0.7 1
+  ]
 }
-TexturedBackgroundLight {
+DirectionalLight {
+  ambientIntensity 1
+  direction 0.1 -1 0.5
 }
 RectangleArena {
   floorSize 5 5
-  wallHeight 0.1
 }
-
-# ── Rubble / obstacle cluster NW ──
 WoodenBox {
   translation -1.5 0.05 1.5
   name "rubble_nw_1"
@@ -43,8 +44,6 @@ WoodenBox {
   name "rubble_nw_3"
   size 0.3 0.1 0.1
 }
-
-# ── Rubble / obstacle cluster NE ──
 WoodenBox {
   translation 1.5 0.05 1.5
   name "rubble_ne_1"
@@ -55,20 +54,16 @@ WoodenBox {
   name "rubble_ne_2"
   size 0.4 0.1 0.1
 }
-
-# ── Rubble / wall segment center ──
 WoodenBox {
   translation 0 0.05 0.5
   name "wall_center_1"
-  size 1.0 0.1 0.1
+  size 1 0.1 0.1
 }
 WoodenBox {
   translation 0.6 0.05 0
   name "wall_center_2"
   size 0.1 0.1 0.8
 }
-
-# ── Rubble / obstacle cluster SE ──
 WoodenBox {
   translation 1.5 0.05 -1.5
   name "rubble_se_1"
@@ -79,8 +74,6 @@ WoodenBox {
   name "rubble_se_2"
   size 0.1 0.1 0.4
 }
-
-# ── Rubble / obstacle cluster SW ──
 WoodenBox {
   translation -1.5 0.05 -1.5
   name "rubble_sw_1"
@@ -91,8 +84,6 @@ WoodenBox {
   name "rubble_sw_2"
   size 0.1 0.1 0.5
 }
-
-# ── Scattered debris ──
 WoodenBox {
   translation -0.5 0.05 -0.8
   name "debris_1"
@@ -103,8 +94,6 @@ WoodenBox {
   name "debris_2"
   size 0.2 0.1 0.1
 }
-
-# ── Charging station (visual marker — green cylinder near origin) ──
 DEF CHARGING_STATION Solid {
   translation 0 0.025 -2.2
   children [
@@ -126,57 +115,79 @@ DEF CHARGING_STATION Solid {
     radius 0.2
   }
 }
-
-
-# ═══════════════════════════════════════════════
-# ROBOTS — 5 E-pucks + 1 Supervisor E-puck
-# Spread around the arena near the charging station
-# ═══════════════════════════════════════════════
-
-# Supervisor robot — will run the allocation logic in Week 4+
-E-puck {
+DEF SUPERVISOR_NODE E-puck {
+  translation 0 0 -2
   name "supervisor"
-  translation 0 0 -2.0
+  controller "supervisor_controller"
   supervisor TRUE
-  controller "<extern>"
 }
-
-E-puck {
-  name "epuck_1"
+DEF ROBOT_1 E-puck {
   translation -0.5 0 -1.8
-  controller "<extern>"
+  name "epuck_1"
+  controller "robot_controller"
+  turretSlot [
+    GPS {
+      name "gps"
+    }
+    Compass {
+      name "compass"
+    }
+  ]
 }
-E-puck {
-  name "epuck_2"
+DEF ROBOT_2 E-puck {
   translation 0.5 0 -1.8
-  controller "<extern>"
+  name "epuck_2"
+  controller "robot_controller"
+  turretSlot [
+    GPS {
+      name "gps"
+    }
+    Compass {
+      name "compass"
+    }
+  ]
 }
-E-puck {
-  name "epuck_3"
+DEF ROBOT_3 E-puck {
   translation -0.3 0 -1.5
-  controller "<extern>"
+  name "epuck_3"
+  controller "robot_controller"
+  turretSlot [
+    GPS {
+      name "gps"
+    }
+    Compass {
+      name "compass"
+    }
+  ]
 }
-E-puck {
-  name "epuck_4"
+DEF ROBOT_4 E-puck {
   translation 0.3 0 -1.5
-  controller "<extern>"
+  name "epuck_4"
+  controller "robot_controller"
+  turretSlot [
+    GPS {
+      name "gps"
+    }
+    Compass {
+      name "compass"
+    }
+  ]
 }
-E-puck {
-  name "epuck_5"
+DEF ROBOT_5 E-puck {
   translation 0 0 -1.2
-  controller "<extern>"
+  name "epuck_5"
+  controller "robot_controller"
+  turretSlot [
+    GPS {
+      name "gps"
+    }
+    Compass {
+      name "compass"
+    }
+  ]
 }
-
-# ═══════════════════════════════════════════════
-# TASK MARKERS — color-coded by priority
-#   Red    = HIGH priority
-#   Orange = MEDIUM priority
-#   Yellow = LOW priority
-# ═══════════════════════════════════════════════
-
-# HIGH priority tasks (red)
 DEF TASK_H1 Solid {
-  translation 2.0 0.05 2.0
+  translation 2 0.05 2
   children [
     Shape {
       appearance PBRAppearance {
@@ -195,7 +206,7 @@ DEF TASK_H1 Solid {
   }
 }
 DEF TASK_H2 Solid {
-  translation -2.0 0.05 1.8
+  translation -2 0.05 1.8
   children [
     Shape {
       appearance PBRAppearance {
@@ -213,10 +224,8 @@ DEF TASK_H2 Solid {
     radius 0.08
   }
 }
-
-# MEDIUM priority tasks (orange)
 DEF TASK_M1 Solid {
-  translation 1.8 0.05 -1.0
+  translation 1.8 0.05 -1
   children [
     Shape {
       appearance PBRAppearance {
@@ -235,7 +244,7 @@ DEF TASK_M1 Solid {
   }
 }
 DEF TASK_M2 Solid {
-  translation -1.0 0.05 0.8
+  translation -1 0.05 0.8
   children [
     Shape {
       appearance PBRAppearance {
@@ -253,10 +262,8 @@ DEF TASK_M2 Solid {
     radius 0.08
   }
 }
-
-# LOW priority tasks (yellow)
 DEF TASK_L1 Solid {
-  translation -2.0 0.05 -1.5
+  translation -2 0.05 -1.5
   children [
     Shape {
       appearance PBRAppearance {

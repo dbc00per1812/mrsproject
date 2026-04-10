@@ -1,0 +1,208 @@
+IEEE JOURNAL PAPER
+
+1
+
+Multi-Robot Disaster Relief with Resource
+Allocation Optimization
+Anshu Roja Selvamani and Darragh Buckley
+
+Abstract—In the aftermath of major disasters, emergency
+response teams face extreme coordination challenges due to
+dangerous environments and limited resources. Multi-robot teams
+offer a scalable solution by executing relief tasks in parallel
+across areas inaccessible to humans. This project aims to develop
+and evaluate a multi-robot system that optimizes task allocation,
+energy-aware path planning, and dynamic reallocation. Through
+a simulated Webots environment, the system will compare a
+baseline Greedy allocation algorithm with the Consensus-Based
+Bundle Algorithm (CBBA) to determine the most effective
+strategy for managing dynamic tasks and resource-constrained
+robots.
+Index Terms—Multi-Robot Systems, Disaster Response, Task
+Allocation, CBBA, Webots Simulation
+
+I. I NTRODUCTION
+Disasters such as earthquakes, collapsed structures, and
+chemical accidents create hazardous environments where human responders must operate under severe time pressure and
+uncertainty. Coordinating relief operations in these conditions
+is difficult and often unsafe.
+Multi-robot systems offer a promising alternative by enabling autonomous robots to navigate dangerous areas and perform relief tasks simultaneously across multiple locations. By
+distributing tasks among robots, these systems can improve the
+speed, safety, and efficiency of disaster response operations.
+In this project, we develop and evaluate a multi-robot
+coordination framework designed for disaster relief scenarios.
+The system focuses on three key capabilities: efficient task
+allocation, energy-aware path planning, and dynamic task
+reallocation when environmental conditions change.
+Experiments are conducted in a simulated Webots environment where multiple robots operate under resource constraints
+and dynamically arriving tasks. We compare a baseline Greedy
+allocation strategy with the Consensus-Based Bundle Algorithm (CBBA) to evaluate their performance in terms of task
+completion efficiency, robustness, and scalability.
+II. L ITERATURE R EVIEW
+Existing work on multi-robot disaster response focuses
+heavily on distributed task allocation and energy-aware navigation. Prior studies show that decentralized assignment
+methods such as market-based and auction-driven strategies
+improve scalability and reduce communication bottlenecks
+during emergencies [1]. Similarly, research in energy-efficient
+path planning demonstrates that incorporating battery usage
+into routing decisions can extend operational time and improve mission reliability [2]. However, much of this literature
+evaluates algorithms in static or idealized environments, where
+
+tasks change infrequently, robots never become immobilized,
+and energy consumption models are highly accurate. These
+assumptions limit the applicability of such methods to real disaster scenarios, where uncertainty, dynamic task arrivals, and
+resource constraints significantly affect system performance.
+More recent work explores distributed reallocation mechanisms [4] and learning-based assignment approaches [3],
+yet these often depend on perfect communication, complex
+hardware-specific energy models, or extensive training data.
+In contrast, this project incorporates constraints that are more
+representative of real disaster operations such as limited battery capacity, robots becoming stuck, and tasks appearing
+unpredictably, while still acknowledging the simplifications
+inherent in simulation. By integrating Greedy and CBBA
+task allocation with battery-weighted A* path planning and
+continuous trigger-based reallocation, the system provides a
+more practically oriented and adaptive framework than studies
+that evaluate algorithms only under static or theoretically ideal
+conditions.
+III. P ROPOSED APPROACH
+The technical core of the project sits at the intersection
+of three deeply interconnected problems. The first is task
+allocation where given a set of robots with known positions,
+battery levels, and payload states, and a set of tasks with
+known locations, priorities, and deadlines, which robot should
+do which task at any given time. For task allocation, we will
+implement and compare at least two algorithms, a simple
+greedy baseline that assigns the nearest available robot to
+each task, and a more sophisticated method Consensus Based
+Bundle algorithm which is an auction based one where robots
+bid on task bundles based on their estimated cost to complete
+them, producing a globally coherent assignment without a
+centralized bottleneck. The second problem is path planning
+which is once a robot is assigned a task, it needs a collisionfree, battery-efficient route through a partially obstructed environment. This will be solved using A* on a discretized grid
+of the Webots world, with the idea that path cost is not just
+distance but weighted by battery consumption, so a longer
+route around rubble might actually be preferred over a shorter
+one that drains the battery below the safe-return threshold.
+The third problem is dynamic reallocation which is when a
+robot’s battery drops below a critical level, when a higherpriority task suddenly appears, or when a robot gets physically
+stuck, the Supervisor controller must detect that event, pull the
+task back into the unassigned pool, and re-run the allocation
+algorithm on the fly. The Supervisor monitors three trigger
+
+IEEE JOURNAL PAPER
+
+conditions each timestep: battery below critical threshold, new
+high-priority task entering the pool, or robot stuck timeout. On
+any trigger, the affected task is returned to the unassigned pool
+and the allocation algorithm reruns on current system state.
+A. Challenges
+First, there is the computational cost of real-time task reallocation. The CBBA algorithm requires iterative bid comparisons across robots and tasks. While this process is manageable
+during static planning, reallocating tasks while robots are
+actively moving requires the algorithm to converge quickly
+within the simulation’s timing constraints.
+Second, battery modeling accuracy presents a challenge. In
+our simulation, battery consumption is estimated. In real-world
+scenarios, energy usage depends on factors such as motor load,
+turning radius, obstacle proximity, and speed, variables that are
+not fully captured within the Webots simulation environment.
+Finally, there is the reliability of stuck detection. The system
+must carefully tune the timeout threshold used to determine
+whether a robot is actually stuck. If the threshold is too short,
+it may trigger unnecessary reallocations; if it is too long,
+valuable mission time may be lost before corrective action
+is taken.
+B. Assumptions
+Before implementing the system, several simplifying assumptions are made. Robot positions are assumed to be
+known exactly at all times, meaning localization error is
+not considered. All robots are assumed to be homogeneous,
+with identical battery capacity, movement speed, and payload
+capabilities. When a robot returns to a charging station, its
+battery is assumed to be fully restored. Tasks are assumed to
+be independent, so completing one task does not affect the
+requirements or availability of other tasks. Finally, communication between robots through the supervisor is assumed to be
+instantaneous and lossless.
+C. Simulation Plan and Equipment
+The simulation will be executed in Webots, modeling a
+disaster zone complete with a partially collapsed environment,
+rubble, blocked pathways, and scattered survivor locations.
+The system will deploy a fleet of differential-drive robots with
+individual payload and battery capacities. All robot controllers
+and Supervisor logic will be programmed in Python. NumPy
+will be used to handle grid mathematics, matrix operations for
+the occupancy grid, and cost calculations. Matplotlib will be
+utilized for generating post-run evaluation plots, visualizing
+task allocations, and tracking battery levels. No physical
+hardware is required; all processes run inside the Webots
+simulation.
+D. Project Limitations
+However, the system also has several limitations. For instance, the convergence time of the Consensus-Based Bundle
+Algorithm (CBBA) increases as the number of robots in the
+fleet grows. Since our implementation is validated primarily
+
+2
+
+with small teams of approximately five to six robots, it may
+not scale efficiently without additional optimization. The simulation environment also simplifies several real-world physical
+factors. It does not account for constraints such as wheel slip,
+sensor noise, or potential motor failures that could affect robot
+performance. Additionally, the resolution of the occupancy
+grid may influence the quality and efficiency of path planning.
+The system is designed to react to changes in task priorities
+rather than predict them in advance. Finally, because the
+results are obtained through simulation, further adjustments
+and testing would likely be required before deploying the
+system on real robotic platforms.
+E. Evaluation Metrics
+To rigorously compare the Greedy and CBBA algorithms,
+the following metrics will be collected:
+• Task Completion Rate: The percentage of tasks successfully completed before their respective deadlines.
+• Reallocation Event Count: The number of times the
+Supervisor intervenes to reassign tasks, indicating the
+stability of each strategy.
+• Average Task Completion Time: The average duration
+from the moment a task is assigned until it is completed.
+• Time Lost to Reallocation: The total simulation time
+spent recovering from triggers, revealing the true cost of
+short-sighted task assignments.
+• Battery Consumption per Task: The average battery
+drained per completed task, validating the effectiveness
+of energy-weighted A* routing.
+• Robot Battery Failures: The number of robots that
+run critically low on power or fail to return during the
+mission, measuring resource constraint management.
+IV. P LAN /T IMELINE
+Week 1: Establish the Webots environment, construct
+obstacles, and define task and robot starting positions.
+• Week 2: Implement the Greedy baseline allocator and
+establish basic A* robot movement.
+• Week 3: Develop the CBBA algorithm and integrate the
+battery-weighted cost function into path planning.
+• Week 4: Construct the Supervisor logic, including trigger
+monitoring and reallocation mechanics.
+• Week 5: Execute comparative simulation runs using
+both algorithms across identical scenarios and collect
+performance data.
+• Week 6: Complete data analysis, generate Matplotlib
+visualizations, and finalize the project writeup.
+•
+
+R EFERENCES
+[1] “Multi-Robot Task Allocation in Disaster Response,” National Science Foundation. [Online]. Available: https://par.nsf.gov/servlets/purl/
+10317625
+[2] “Energy-Aware Path Planning for Autonomous Mobile Robot Navigation,” AAAI. [Online]. Available: https://cdn.aaai.org/ocs/18463/
+18463-79403-1-PB.pdf
+[3] “Towards Learning-based Distributed Task Allocation Approach for
+Multi-Robot System,” City University of London. [Online]. Available:
+https://openaccess.city.ac.uk/id/eprint/33240/1/Towards Learning based
+Distributed Task Allocation Approach for Multi Robots System.pdf
+
+IEEE JOURNAL PAPER
+
+[4] “Distributed and Dynamic Task Reallocation in Robot Organizations,”
+USC Information Sciences Institute (ISI). [Online]. Available: https:
+//robots.isi.edu/prl/shen2002distributed-and-dynamic-task-reallocations.
+pdf
+
+3
+
+
